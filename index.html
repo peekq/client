@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="description" content="WaredLC — utility client for Minecraft 1.21.4 and 1.16.5. PvP, movement, visuals and world modules in one lightweight package." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <title>WaredLC — Utility Client for Minecraft 1.21.4 / 1.16.5</title>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <nav class="nav">
+      <a href="#top" class="nav__logo" data-cursor="logo">
+        <span class="nav__logo-mark">
+          <span class="nav__logo-cube"></span>
+        </span>
+        <span class="nav__logo-text">Wared<span>LC</span></span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#download" class="nav__cta">
+        <span>Download</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero__inner">
+          <div class="hero__pill" data-reveal>
+            <span class="dot"></span>
+            <span>Build 14.2 — Online &amp; updated</span>
+          </div>
+
+          <h1 class="hero__title" data-split>
+            <span class="line">The cleanest</span>
+            <span class="line">utility client for</span>
+            <span class="line gradient">Minecraft.</span>
+          </h1>
+
+          <p class="hero__subtitle" data-reveal>
+            WaredLC is a lightweight performance-first client packing 80+ modules,
+            a configurable HUD and a built-in script engine — for both
+            <span class="chip">1.21.4</span> and <span class="chip">1.16.5</span>.
+          </p>
+
+          <div class="hero__cta" data-reveal>
+            <a href="#download" class="btn btn--primary">
+              <span>Download free</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <a href="#modules" class="btn btn--ghost">
+              <span>Browse modules</span>
+            </a>
+          </div>
+
+          <div class="hero__meta" data-reveal>
+            <div class="hero__meta-item">
+              <span class="hero__meta-num" data-count="84">0</span>
+              <span class="hero__meta-label">modules</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-num" data-count="142000" data-suffix="+">0</span>
+              <span class="hero__meta-label">downloads</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-num" data-count="60" data-suffix=" fps">0</span>
+              <span class="hero__meta-label">stable on low-end</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span>Scroll</span>
+          <span class="hero__scroll-line"></span>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <section class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>KILL&nbsp;AURA</span><span>•</span>
+          <span>SCAFFOLD</span><span>•</span>
+          <span>X-RAY</span><span>•</span>
+          <span>ESP</span><span>•</span>
+          <span>FAST&nbsp;PLACE</span><span>•</span>
+          <span>AUTO&nbsp;TOTEM</span><span>•</span>
+          <span>VELOCITY</span><span>•</span>
+          <span>NO&nbsp;FALL</span><span>•</span>
+          <span>TRACERS</span><span>•</span>
+          <span>SPRINT</span><span>•</span>
+          <span>KILL&nbsp;AURA</span><span>•</span>
+          <span>SCAFFOLD</span><span>•</span>
+          <span>X-RAY</span><span>•</span>
+          <span>ESP</span><span>•</span>
+          <span>FAST&nbsp;PLACE</span><span>•</span>
+          <span>AUTO&nbsp;TOTEM</span><span>•</span>
+          <span>VELOCITY</span><span>•</span>
+          <span>NO&nbsp;FALL</span><span>•</span>
+          <span>TRACERS</span><span>•</span>
+          <span>SPRINT</span><span>•</span>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="features section" id="features">
+        <header class="section__head">
+          <span class="kicker" data-reveal>// Why WaredLC</span>
+          <h2 class="section__title" data-reveal>
+            Built for players<br/>who actually <em>care</em> about feel.
+          </h2>
+          <p class="section__lede" data-reveal>
+            Every tick, every motion vector, every render call is auditable.
+            No telemetry, no obfuscated payloads, no random freezes.
+          </p>
+        </header>
+
+        <div class="features__grid">
+          <article class="feature" data-reveal>
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19 9l-9 9-4.5.5L6 14l8.5-9.5Z"/><path d="m12 7 5 5"/></svg>
+            </div>
+            <h3>Combat &amp; PvP</h3>
+            <p>Multi-target reach control, smart aim, AutoTotem, AntiKnockback and tunable hit selection.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/><path d="M5 6v12"/></svg>
+            </div>
+            <h3>Movement</h3>
+            <p>Sprint, Jesus, NoFall, Speed, Velocity and a tickless Scaffold tuned per protocol version.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Visuals &amp; ESP</h3>
+            <p>Box ESP, tracers, chams, item glow, nametags. GPU-friendly, no batching stalls.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7 12 3l9 4-9 4-9-4Z"/><path d="m3 12 9 4 9-4"/><path d="m3 17 9 4 9-4"/></svg>
+            </div>
+            <h3>World</h3>
+            <p>X-Ray, ChestStealer, FastPlace, Nuker. Targeted block filters and chunk caching.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+            </div>
+            <h3>Render &amp; HUD</h3>
+            <p>Modular HUD, capes, lightweight shader hooks, FPS boost preset for potato builds.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            </div>
+            <h3>Scripts</h3>
+            <p>JS-based ScriptEngine. Hot-reload modules, expose hotkeys, tap into events without rebuilding.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- MODULES -->
+      <section class="modules section" id="modules">
+        <header class="section__head">
+          <span class="kicker" data-reveal>// 80+ modules</span>
+          <h2 class="section__title" data-reveal>
+            Pick a category. Click. Configure. Done.
+          </h2>
+        </header>
+
+        <div class="modules__tabs" role="tablist" data-reveal>
+          <button class="modules__tab is-active" data-tab="combat">Combat</button>
+          <button class="modules__tab" data-tab="movement">Movement</button>
+          <button class="modules__tab" data-tab="visual">Visual</button>
+          <button class="modules__tab" data-tab="world">World</button>
+          <button class="modules__tab" data-tab="player">Player</button>
+        </div>
+
+        <div class="modules__panel" id="modules-panel" data-reveal>
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <!-- SHOWCASE / VERSIONS -->
+      <section class="showcase section" id="showcase">
+        <div class="showcase__card" data-reveal>
+          <div class="showcase__copy">
+            <span class="kicker">// Version matrix</span>
+            <h2>One client.<br/>Two protocols.</h2>
+            <p>
+              We maintain two stable branches: the modern <strong>1.21.4</strong>
+              build for current servers, and a tuned <strong>1.16.5</strong>
+              build for nostalgic PvP &amp; anarchy realms.
+            </p>
+            <div class="showcase__versions">
+              <div class="version">
+                <div class="version__tag">latest</div>
+                <div class="version__name">1.21.4</div>
+                <ul>
+                  <li>Fabric &amp; standalone launcher</li>
+                  <li>Updated entity tracker</li>
+                  <li>Java 21 friendly</li>
+                </ul>
+              </div>
+              <div class="version">
+                <div class="version__tag">legacy</div>
+                <div class="version__name">1.16.5</div>
+                <ul>
+                  <li>Forge &amp; Fabric supported</li>
+                  <li>Tickless Scaffold + AutoTotem</li>
+                  <li>Optimized for low-RAM PCs</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase__visual" aria-hidden="true">
+            <div class="showcase__terminal">
+              <div class="term__bar">
+                <span></span><span></span><span></span>
+                <em>~ /waredlc/run.sh</em>
+              </div>
+              <pre class="term__body"><code><span class="c1">$</span> waredlc start --version 1.21.4
+<span class="c2">› loading</span> 84 modules
+<span class="c2">› binding</span> hotkeys [R] [F] [Y]
+<span class="c3">[ok]</span> ScriptEngine ready
+<span class="c3">[ok]</span> ESP attached
+<span class="c3">[ok]</span> KillAura primed
+<span class="c4">› running</span> @ 240 fps</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD -->
+      <section class="download section" id="download">
+        <header class="section__head section__head--center">
+          <span class="kicker" data-reveal>// Get it</span>
+          <h2 class="section__title" data-reveal>Free. No installer. No spyware.</h2>
+          <p class="section__lede" data-reveal>
+            Drop the JAR into your loader and you're in.
+          </p>
+        </header>
+
+        <div class="download__grid">
+          <a href="#" class="download__card" data-reveal>
+            <div class="download__head">
+              <span class="download__ver">1.21.4</span>
+              <span class="download__badge">latest</span>
+            </div>
+            <h3>WaredLC for 1.21.4</h3>
+            <p>Modern Java edition build. Fabric + standalone launcher.</p>
+            <div class="download__row">
+              <span>WaredLC-1.21.4.jar · 4.8 MB</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </div>
+          </a>
+
+          <a href="#" class="download__card" data-reveal>
+            <div class="download__head">
+              <span class="download__ver">1.16.5</span>
+              <span class="download__badge download__badge--alt">legacy</span>
+            </div>
+            <h3>WaredLC for 1.16.5</h3>
+            <p>Optimized for nostalgic PvP &amp; anarchy. Forge + Fabric.</p>
+            <div class="download__row">
+              <span>WaredLC-1.16.5.jar · 3.2 MB</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </div>
+          </a>
+        </div>
+
+        <p class="download__note" data-reveal>
+          SHA-256 checksums &amp; PGP signatures published next to each release.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq section" id="faq">
+        <header class="section__head">
+          <span class="kicker" data-reveal>// FAQ</span>
+          <h2 class="section__title" data-reveal>Questions, briefly answered.</h2>
+        </header>
+
+        <div class="faq__list">
+          <details class="faq__item" data-reveal>
+            <summary>Is WaredLC really free?</summary>
+            <p>Yes. Both 1.21.4 and 1.16.5 builds are free. There is no paid tier, no licensing, no telemetry.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>Will I get banned on official Minecraft servers?</summary>
+            <p>WaredLC is intended for private servers, LAN play, and anarchy realms that allow utility clients. Using it on servers that forbid clients (e.g. Hypixel) violates their rules — that's on you, not the tool.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>Why two versions instead of one?</summary>
+            <p>1.16.5 has the largest legacy PvP community and runs on weaker hardware. 1.21.4 covers modern servers. The internals are 95% shared between the two.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>Can I write my own modules?</summary>
+            <p>Yes — WaredLC ships with a JS ScriptEngine. Drop a <code>.js</code> file into <code>~/.waredlc/scripts</code>, hit <code>F5</code>, and it hot-reloads.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>How big is the install?</summary>
+            <p>Under 5 MB per build. No native binaries, no DLL injection, no kernel drivers.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="nav__logo-text">Wared<span>LC</span></span>
+          <p>A utility client for Minecraft 1.21.4 &amp; 1.16.5.</p>
+        </div>
+        <div class="footer__cols">
+          <div>
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#modules">Modules</a>
+            <a href="#download">Download</a>
+          </div>
+          <div>
+            <h4>Community</h4>
+            <a href="#">Discord</a>
+            <a href="#">GitHub</a>
+            <a href="#">YouTube</a>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <a href="#">Disclaimer</a>
+            <a href="#">License</a>
+            <a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> WaredLC. Not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang AB.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
